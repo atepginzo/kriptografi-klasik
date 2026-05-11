@@ -1,0 +1,98 @@
+<!-- Step Viewer Partial -->
+{% if result and 'error' not in result and result.steps %}
+<div class="step-viewer glass-card fade-in mt-4">
+    <div class="card-body p-4">
+        <h5 class="mb-3 fw-bold">
+            <i class="bi bi-list-ol me-2 text-primary"></i>Proses Perhitungan Langkah demi Langkah
+        </h5>
+
+        <div class="accordion" id="stepAccordion">
+            {% for step in result.steps %}
+            <div class="accordion-item border-0 mb-2">
+                <h2 class="accordion-header">
+                    <button class="accordion-button {% if not loop.first %}collapsed{% endif %} step-accordion-btn"
+                            type="button" data-bs-toggle="collapse"
+                            data-bs-target="#step{{ loop.index }}">
+                        <span class="step-number me-2">{{ loop.index }}</span>
+                        <span class="font-mono">
+                            {% if step.input_char is defined %}
+                                {{ step.input_char }} → {{ step.output_char }}
+                            {% elif step.block_chars is defined %}
+                                Blok {{ step.block_index }}: {{ step.block_chars|join('') }} → {{ step.result_chars|join('') }}
+                            {% elif step.input_pair is defined %}
+                                Pasangan {{ step.pair_index }}: {{ step.input_pair }} → {{ step.output_pair }}
+                            {% endif %}
+                        </span>
+                    </button>
+                </h2>
+                <div id="step{{ loop.index }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}">
+                    <div class="accordion-body pt-2">
+                        {% if step.formula is defined %}
+                        <!-- Caesar / Affine style -->
+                        <table class="table table-sm table-borderless step-table mb-0">
+                            <tr>
+                                <td class="text-muted" style="width:140px">Huruf Input</td>
+                                <td class="font-mono fw-semibold">{{ step.input_char }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Nilai Angka</td>
+                                <td class="font-mono">{{ step.input_value }}</td>
+                            </tr>
+                            {% if step.key_char is defined %}
+                            <tr>
+                                <td class="text-muted">Huruf Key</td>
+                                <td class="font-mono">{{ step.key_char }} ({{ step.key_value }})</td>
+                            </tr>
+                            {% endif %}
+                            <tr>
+                                <td class="text-muted">Rumus</td>
+                                <td class="font-mono text-primary">{{ step.formula }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Hasil</td>
+                                <td class="font-mono fw-bold text-success">{{ step.result_value }} = {{ step.output_char }}</td>
+                            </tr>
+                        </table>
+
+                        {% elif step.calculations is defined %}
+                        <!-- Hill Cipher style -->
+                        <div class="mb-2">
+                            <small class="text-muted">Blok huruf:</small>
+                            <span class="font-mono fw-semibold">{{ step.block_chars|join(', ') }} = [{{ step.block_nums|join(', ') }}]</span>
+                        </div>
+                        {% for calc in step.calculations %}
+                        <div class="step-calc-row p-2 rounded mb-1">
+                            <span class="text-muted">C{{ calc.row }}:</span>
+                            <span class="font-mono">{{ calc.expression }} = {{ calc.raw_sum }} mod 26 = <strong class="text-success">{{ calc.mod_result }}</strong> = <strong>{{ calc.result_char }}</strong></span>
+                        </div>
+                        {% endfor %}
+
+                        {% elif step.rule is defined %}
+                        <!-- Playfair style -->
+                        <table class="table table-sm table-borderless step-table mb-0">
+                            <tr>
+                                <td class="text-muted" style="width:140px">Pasangan Input</td>
+                                <td class="font-mono fw-semibold">{{ step.input_pair }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Posisi</td>
+                                <td class="font-mono">{{ step.pos_a }}, {{ step.pos_b }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Aturan</td>
+                                <td class="font-mono text-primary">{{ step.rule }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Hasil</td>
+                                <td class="font-mono fw-bold text-success">{{ step.output_pair }}</td>
+                            </tr>
+                        </table>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}

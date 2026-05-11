@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Caesar Cipher — Kriptografi Klasik{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="cipher-page-header mb-4 fade-in">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Beranda</a></li>
+                <li class="breadcrumb-item active">Caesar Cipher</li>
+            </ol>
+        </nav>
+        <h1 class="fw-bold"><span class="me-2">🔄</span>Caesar Cipher</h1>
+        <p class="text-muted">Substitusi sederhana dengan pergeseran huruf sebanyak k posisi dalam alfabet.</p>
+        <div class="info-box glass-card p-3 mb-3">
+            <h6 class="fw-bold mb-2"><i class="bi bi-info-circle me-1 text-primary"></i>Rumus</h6>
+            <div class="font-mono">
+                <div>Enkripsi: <code>C = (P + k) mod 26</code></div>
+                <div>Dekripsi: <code>P = (C - k) mod 26</code></div>
+            </div>
+            <small class="text-muted mt-1 d-block">Di mana P = nilai huruf plaintext, C = nilai huruf ciphertext, k = shift (1-25)</small>
+        </div>
+    </div>
+
+    <!-- Form -->
+    <div class="glass-card p-4 fade-in">
+        <form method="POST" id="cipherForm">
+            <!-- Mode Toggle -->
+            <div class="mode-toggle mb-4">
+                <div class="btn-group w-100" role="group">
+                    <input type="radio" class="btn-check" name="mode" id="encrypt" value="encrypt"
+                           {{ 'checked' if not form_data or form_data.get('mode','encrypt') == 'encrypt' }}>
+                    <label class="btn btn-outline-primary" for="encrypt">
+                        <i class="bi bi-lock me-1"></i>Enkripsi
+                    </label>
+                    <input type="radio" class="btn-check" name="mode" id="decrypt" value="decrypt"
+                           {{ 'checked' if form_data and form_data.get('mode') == 'decrypt' }}>
+                    <label class="btn btn-outline-primary" for="decrypt">
+                        <i class="bi bi-unlock me-1"></i>Dekripsi
+                    </label>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label class="form-label fw-semibold">
+                        <i class="bi bi-input-cursor-text me-1"></i>Teks Input
+                    </label>
+                    <textarea class="form-control font-mono" name="text" rows="3"
+                              placeholder="Masukkan teks..." required>{{ form_data.get('text', '') if form_data else '' }}</textarea>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">
+                        <i class="bi bi-arrow-left-right me-1"></i>Shift (k)
+                    </label>
+                    <input type="number" class="form-control font-mono" name="shift"
+                           min="1" max="25" placeholder="1-25" required
+                           value="{{ form_data.get('shift', '') if form_data else '' }}">
+                    <div class="form-text">Angka antara 1 sampai 25</div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary btn-lg glow-btn">
+                    <i class="bi bi-play-fill me-1"></i>Proses
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Error -->
+    {% include 'partials/error_alert.html' %}
+
+    <!-- Result -->
+    {% set mode_label = 'Enkripsi' if (not form_data or form_data.get('mode','encrypt') == 'encrypt') else 'Dekripsi' %}
+    {% include 'partials/result_card.html' %}
+
+    <!-- Steps -->
+    {% include 'partials/step_viewer.html' %}
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Playfair Cipher — Kriptografi Klasik{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="cipher-page-header mb-4 fade-in">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Beranda</a></li>
+                <li class="breadcrumb-item active">Playfair Cipher</li>
+            </ol>
+        </nav>
+        <h1 class="fw-bold"><span class="me-2">📋</span>Playfair Cipher</h1>
+        <p class="text-muted">Cipher digraph menggunakan matriks 5×5 yang dibangun dari keyword. I dan J digabung.</p>
+        <div class="info-box glass-card p-3 mb-3">
+            <h6 class="fw-bold mb-2"><i class="bi bi-info-circle me-1 text-primary"></i>Aturan</h6>
+            <div class="small">
+                <div><strong>Enkripsi:</strong> Baris sama → kanan, Kolom sama → bawah, Persegi → tukar kolom</div>
+                <div><strong>Dekripsi:</strong> Baris sama → kiri, Kolom sama → atas, Persegi → tukar kolom</div>
+            </div>
+            <small class="text-muted mt-1 d-block">Huruf J diubah ke I. Pasangan huruf sama disisipkan X. Jumlah ganjil ditambahkan X.</small>
+        </div>
+    </div>
+
+    <div class="glass-card p-4 fade-in">
+        <form method="POST">
+            <div class="mode-toggle mb-4">
+                <div class="btn-group w-100" role="group">
+                    <input type="radio" class="btn-check" name="mode" id="encrypt" value="encrypt"
+                           {{ 'checked' if not form_data or form_data.get('mode','encrypt') == 'encrypt' }}>
+                    <label class="btn btn-outline-primary" for="encrypt"><i class="bi bi-lock me-1"></i>Enkripsi</label>
+                    <input type="radio" class="btn-check" name="mode" id="decrypt" value="decrypt"
+                           {{ 'checked' if form_data and form_data.get('mode') == 'decrypt' }}>
+                    <label class="btn btn-outline-primary" for="decrypt"><i class="bi bi-unlock me-1"></i>Dekripsi</label>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label class="form-label fw-semibold"><i class="bi bi-input-cursor-text me-1"></i>Teks Input</label>
+                    <textarea class="form-control font-mono" name="text" rows="3" placeholder="Masukkan teks..." required>{{ form_data.get('text', '') if form_data else '' }}</textarea>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold"><i class="bi bi-key me-1"></i>Keyword</label>
+                    <input type="text" class="form-control font-mono" name="keyword" placeholder="Contoh: MONARCHY" required
+                           value="{{ form_data.get('keyword', '') if form_data else '' }}">
+                    <div class="form-text">Hanya huruf alfabet</div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary btn-lg glow-btn"><i class="bi bi-play-fill me-1"></i>Proses</button>
+            </div>
+        </form>
+    </div>
+
+    {% include 'partials/error_alert.html' %}
+
+    {% set mode_label = 'Enkripsi' if (not form_data or form_data.get('mode','encrypt') == 'encrypt') else 'Dekripsi' %}
+    {% include 'partials/result_card.html' %}
+
+    <!-- Playfair Matrix 5x5 -->
+    {% if result and 'error' not in result %}
+    <div class="glass-card p-4 mt-4 fade-in">
+        <h5 class="fw-bold mb-3"><i class="bi bi-grid-3x3 me-2 text-primary"></i>Matriks 5×5</h5>
+        <div class="mb-2 small text-muted">Keyword (normalized): <code class="font-mono">{{ result.extra.keyword_normalized }}</code></div>
+        <div class="playfair-matrix-display mb-3">
+            <table class="playfair-table">
+                {% for row in result.extra.matrix %}
+                <tr>
+                    {% for c in row %}
+                    <td>{{ c }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <h6 class="fw-bold mb-2">Pasangan Huruf (Digraph):</h6>
+        <div class="d-flex flex-wrap gap-2 mb-2">
+            {% for pair in result.extra.pairs %}
+            <span class="badge glass-badge font-mono px-2 py-1">{{ pair[0] }}{{ pair[1] }}</span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% include 'partials/step_viewer.html' %}
+</div>
+{% endblock %}

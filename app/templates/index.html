@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block title %}Kriptografi Klasik — Simulasi Interaktif{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-7">
+                <div class="hero-content fade-in">
+                    <div class="hero-badge mb-3">
+                        <span class="badge glass-badge px-3 py-2">
+                            <i class="bi bi-mortarboard me-1"></i> Tugas Kuliah Kriptografi
+                        </span>
+                    </div>
+                    <h1 class="hero-title display-4 fw-800 mb-3">
+                        Simulasi<br>
+                        <span class="gradient-text">Kriptografi Klasik</span>
+                    </h1>
+                    <p class="hero-desc lead text-muted mb-4">
+                        Pelajari dan simulasikan lima algoritma kriptografi klasik secara interaktif.
+                        Lihat proses enkripsi &amp; dekripsi langkah demi langkah dengan visualisasi yang jelas.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="#ciphers" class="btn btn-primary btn-lg px-4 glow-btn">
+                            <i class="bi bi-rocket-takeoff me-2"></i>Mulai Simulasi
+                        </a>
+                        <a href="{{ url_for('main.history') }}" class="btn btn-outline-secondary btn-lg px-4">
+                            <i class="bi bi-clock-history me-2"></i>Riwayat
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="hero-visual">
+                    <div class="crypto-visual-card glass-card p-4 text-center">
+                        <div class="crypto-animation mb-3">
+                            <span class="display-1">🔐</span>
+                        </div>
+                        <div class="font-mono small mb-2">
+                            <span class="text-muted">HELLO</span>
+                            <i class="bi bi-arrow-right mx-2 text-primary"></i>
+                            <span class="text-success fw-bold">KHOOR</span>
+                        </div>
+                        <div class="font-mono small text-muted">Caesar Cipher (k=3)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cipher Cards -->
+<section class="cipher-section py-5" id="ciphers">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Pilih Algoritma Cipher</h2>
+            <p class="text-muted">Klik salah satu untuk mulai simulasi enkripsi &amp; dekripsi</p>
+        </div>
+        <div class="row g-4">
+            {% for cipher in ciphers %}
+            <div class="col-md-6 col-lg-4">
+                <a href="{{ url_for('main.' + cipher.slug) }}" class="text-decoration-none">
+                    <div class="cipher-card glass-card h-100 p-4 fade-in" style="animation-delay: {{ loop.index * 0.1 }}s">
+                        <div class="cipher-icon mb-3">
+                            <span class="display-5">{{ cipher.icon }}</span>
+                        </div>
+                        <h4 class="fw-bold mb-2">{{ cipher.name }}</h4>
+                        <p class="text-muted small mb-3">{{ cipher.desc }}</p>
+                        <div class="formula-badge">
+                            <code class="font-mono small">{{ cipher.formula }}</code>
+                        </div>
+                        <div class="mt-3">
+                            <span class="btn btn-sm btn-outline-primary">
+                                Simulasi <i class="bi bi-arrow-right ms-1"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-3 col-6">
+                <div class="feature-item fade-in">
+                    <i class="bi bi-shield-check display-5 text-primary mb-2"></i>
+                    <h6 class="fw-bold">5 Algoritma</h6>
+                    <small class="text-muted">Caesar, Vigenère, Affine, Hill, Playfair</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="feature-item fade-in">
+                    <i class="bi bi-list-ol display-5 text-primary mb-2"></i>
+                    <h6 class="fw-bold">Step-by-Step</h6>
+                    <small class="text-muted">Lihat setiap langkah perhitungan</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="feature-item fade-in">
+                    <i class="bi bi-grid-3x3 display-5 text-primary mb-2"></i>
+                    <h6 class="fw-bold">Visualisasi</h6>
+                    <small class="text-muted">Matriks &amp; tabel interaktif</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="feature-item fade-in">
+                    <i class="bi bi-moon-stars display-5 text-primary mb-2"></i>
+                    <h6 class="fw-bold">Dark Mode</h6>
+                    <small class="text-muted">Nyaman untuk mata</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

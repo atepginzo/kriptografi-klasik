@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Riwayat — Kriptografi Klasik{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="cipher-page-header mb-4 fade-in">
+        <h1 class="fw-bold"><i class="bi bi-clock-history me-2"></i>Riwayat Operasi</h1>
+        <p class="text-muted">Daftar riwayat enkripsi dan dekripsi selama session berjalan.</p>
+    </div>
+
+    {% if history %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="badge bg-primary-subtle text-primary">{{ history|length }} record</span>
+        <form method="POST" action="{{ url_for('main.clear_history') }}" onsubmit="return confirm('Hapus semua riwayat?')">
+            <button type="submit" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-trash me-1"></i>Hapus Semua
+            </button>
+        </form>
+    </div>
+
+    <div class="glass-card fade-in">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 history-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Cipher</th>
+                        <th>Mode</th>
+                        <th>Input</th>
+                        <th>Key</th>
+                        <th>Output</th>
+                        <th>Waktu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in history|reverse %}
+                    <tr class="fade-in" style="animation-delay: {{ loop.index * 0.05 }}s">
+                        <td><span class="badge bg-secondary-subtle text-secondary">{{ record.id }}</span></td>
+                        <td class="fw-semibold">{{ record.cipher }}</td>
+                        <td>
+                            <span class="badge {{ 'bg-success-subtle text-success' if record.mode == 'Encrypt' else 'bg-info-subtle text-info' }}">
+                                {{ record.mode }}
+                            </span>
+                        </td>
+                        <td class="font-mono small text-truncate" style="max-width:150px" title="{{ record.input }}">{{ record.input }}</td>
+                        <td class="font-mono small">{{ record.key }}</td>
+                        <td class="font-mono small fw-bold text-truncate" style="max-width:150px" title="{{ record.output }}">{{ record.output }}</td>
+                        <td class="small text-muted">{{ record.timestamp }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="glass-card p-5 text-center fade-in">
+        <i class="bi bi-inbox display-1 text-muted mb-3"></i>
+        <h4 class="text-muted">Belum Ada Riwayat</h4>
+        <p class="text-muted">Mulai lakukan enkripsi atau dekripsi untuk melihat riwayat di sini.</p>
+        <a href="{{ url_for('main.index') }}" class="btn btn-primary"><i class="bi bi-rocket-takeoff me-2"></i>Mulai Simulasi</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
