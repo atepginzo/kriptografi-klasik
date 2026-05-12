@@ -2,7 +2,7 @@
 <nav class="navbar navbar-expand-lg sticky-top glass-navbar">
     <div class="container">
         <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{{ url_for('main.index') }}">
-            <span class="brand-icon">🔐</span>
+            <span class="brand-icon"><i class="bi bi-shield-lock-fill"></i></span>
             <span class="brand-text">KriptoKlasik</span>
         </a>
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -20,11 +20,11 @@
                         <i class="bi bi-key me-1"></i>Cipher
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end glass-dropdown">
-                        <li><a class="dropdown-item" href="{{ url_for('main.caesar') }}">🔄 Caesar Cipher</a></li>
-                        <li><a class="dropdown-item" href="{{ url_for('main.vigenere') }}">🔑 Vigenère Cipher</a></li>
-                        <li><a class="dropdown-item" href="{{ url_for('main.affine') }}">📐 Affine Cipher</a></li>
-                        <li><a class="dropdown-item" href="{{ url_for('main.hill') }}">🧮 Hill Cipher</a></li>
-                        <li><a class="dropdown-item" href="{{ url_for('main.playfair') }}">📋 Playfair Cipher</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('main.caesar') }}"><i class="bi bi-arrow-repeat me-2"></i>Caesar Cipher</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('main.vigenere') }}"><i class="bi bi-puzzle me-2"></i>Vigenère Cipher</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('main.affine') }}"><i class="bi bi-percent me-2"></i>Affine Cipher</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('main.hill') }}"><i class="bi bi-grid-3x3 me-2"></i>Hill Cipher</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('main.playfair') }}"><i class="bi bi-table me-2"></i>Playfair Cipher</a></li>
                     </ul>
                 </li>
                 <li class="nav-item">
