@@ -111,7 +111,11 @@
 {% block scripts %}
 <script>
     // Matrix grid state from form_data
-    const formMatrix = {{ (form_data.get('matrix', []) if form_data else []) | tojson }};
+    {% if form_data and form_data.get('matrix') %}
+    const formMatrix = {{ form_data.get('matrix') | tojson }};
+    {% else %}
+    const formMatrix = [];
+    {% endif %}
 
     function updateMatrixGrid() {
         const size = parseInt(document.getElementById('matrixSize').value);

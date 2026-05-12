@@ -38,9 +38,11 @@
                         <td><span class="badge bg-secondary-subtle text-secondary">{{ record.id }}</span></td>
                         <td class="fw-semibold">{{ record.cipher }}</td>
                         <td>
-                            <span class="badge {{ 'bg-success-subtle text-success' if record.mode == 'Encrypt' else 'bg-info-subtle text-info' }}">
-                                {{ record.mode }}
-                            </span>
+                            {% if record.mode == 'Encrypt' %}
+                            <span class="badge bg-success-subtle text-success">{{ record.mode }}</span>
+                            {% else %}
+                            <span class="badge bg-info-subtle text-info">{{ record.mode }}</span>
+                            {% endif %}
                         </td>
                         <td class="font-mono small text-truncate" style="max-width:150px" title="{{ record.input }}">{{ record.input }}</td>
                         <td class="font-mono small">{{ record.key }}</td>

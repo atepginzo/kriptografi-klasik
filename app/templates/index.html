@@ -115,27 +115,72 @@
             <hr class="gold-divider gold-divider-center mt-3 mb-0">
         </div>
         <div class="row g-3 justify-content-center">
-            {% set steps = [
-                ("Pilih Algoritma", "Pilih salah satu dari lima cipher yang tersedia di halaman ini atau melalui menu navigasi.", "bi-cursor"),
-                ("Masukkan Teks", "Ketik plaintext yang ingin dienkripsi atau ciphertext yang ingin didekripsi.", "bi-input-cursor-text"),
-                ("Isi Kunci", "Masukkan key sesuai aturan masing-masing algoritma (shift, keyword, matriks, dll).", "bi-key"),
-                ("Pilih Mode", "Tentukan apakah ingin melakukan enkripsi atau dekripsi.", "bi-toggles"),
-                ("Lihat Hasil", "Klik Proses untuk melihat hasil beserta penjelasan langkah perhitungan.", "bi-check2-circle"),
-                ("Salin atau Ulangi", "Gunakan tombol copy untuk menyalin hasil, atau ubah input untuk mencoba lagi.", "bi-clipboard-check")
-            ] %}
-            {% for title, desc, icon in steps %}
-            <div class="col-md-6 col-lg-4 fade-in" style="animation-delay:{{ loop.index * 0.08 }}s">
+            <div class="col-md-6 col-lg-4 fade-in" style="animation-delay:0.08s">
                 <div class="glass-card p-3 h-100">
                     <div class="d-flex align-items-start gap-3">
-                        <span class="guide-step-num">{{ loop.index }}</span>
+                        <span class="guide-step-num">1</span>
                         <div>
-                            <div class="fw-bold small mb-1">{{ title }}</div>
-                            <p class="text-muted mb-0" style="font-size:0.84rem">{{ desc }}</p>
+                            <div class="fw-bold small mb-1">Pilih Algoritma</div>
+                            <p class="text-muted mb-0" style="font-size:0.84rem">Pilih salah satu dari lima cipher yang tersedia di halaman ini atau melalui menu navigasi.</p>
                         </div>
                     </div>
                 </div>
             </div>
-            {% endfor %}
+            <div class="col-md-6 col-lg-4 fade-in" style="animation-delay:0.16s">
+                <div class="glass-card p-3 h-100">
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="guide-step-num">2</span>
+                        <div>
+                            <div class="fw-bold small mb-1">Masukkan Teks</div>
+                            <p class="text-muted mb-0" style="font-size:0.84rem">Ketik plaintext yang ingin dienkripsi atau ciphertext yang ingin didekripsi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 fade-in" style="animation-delay:0.24s">
+                <div class="glass-card p-3 h-100">
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="guide-step-num">3</span>
+                        <div>
+                            <div class="fw-bold small mb-1">Isi Kunci</div>
+                            <p class="text-muted mb-0" style="font-size:0.84rem">Masukkan key sesuai aturan masing-masing algoritma (shift, keyword, matriks, dll).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 fade-in" style="animation-delay:0.32s">
+                <div class="glass-card p-3 h-100">
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="guide-step-num">4</span>
+                        <div>
+                            <div class="fw-bold small mb-1">Pilih Mode</div>
+                            <p class="text-muted mb-0" style="font-size:0.84rem">Tentukan apakah ingin melakukan enkripsi atau dekripsi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 fade-in" style="animation-delay:0.40s">
+                <div class="glass-card p-3 h-100">
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="guide-step-num">5</span>
+                        <div>
+                            <div class="fw-bold small mb-1">Lihat Hasil</div>
+                            <p class="text-muted mb-0" style="font-size:0.84rem">Klik Proses untuk melihat hasil beserta penjelasan langkah perhitungan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 fade-in" style="animation-delay:0.48s">
+                <div class="glass-card p-3 h-100">
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="guide-step-num">6</span>
+                        <div>
+                            <div class="fw-bold small mb-1">Salin atau Ulangi</div>
+                            <p class="text-muted mb-0" style="font-size:0.84rem">Gunakan tombol copy untuk menyalin hasil, atau ubah input untuk mencoba lagi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
