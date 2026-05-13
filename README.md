@@ -1,87 +1,80 @@
-# 🔐 Aplikasi Web Simulasi Kriptografi Klasik
+# Aplikasi Web Simulasi Kriptografi Klasik
 
-Aplikasi web interaktif dan edukatif untuk mensimulasikan lima algoritma kriptografi klasik. Dibangun menggunakan Python Flask dengan antarmuka modern dan responsif.
+Aplikasi web interaktif untuk simulasi lima algoritma kriptografi klasik.
+Dibangun menggunakan Python Flask dengan antarmuka modern dan responsif.
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)
-![Flask](https://img.shields.io/badge/Flask-3.0+-green?logo=flask)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-purple?logo=bootstrap)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+Tugas 1 Kriptografi | Semester 6 | 2025/2026 Genap
 
----
 
-## ✨ Fitur Utama
+## Fitur
 
-- 🔄 **Caesar Cipher** — Substitusi dengan pergeseran huruf
-- 🔑 **Vigenère Cipher** — Substitusi polyalphabetic dengan keyword
-- 📐 **Affine Cipher** — Fungsi affine E(x) = (ax + b) mod 26
-- 🧮 **Hill Cipher** — Perkalian matriks modulo 26
-- 📋 **Playfair Cipher** — Cipher digraph dengan matriks 5×5
-- 📊 **Step-by-Step** — Visualisasi proses perhitungan langkah demi langkah
-- 🌙 **Dark/Light Mode** — Toggle tema gelap dan terang
-- 📜 **Riwayat** — Simpan dan lihat riwayat operasi
-- 📱 **Responsif** — Mobile-friendly design
+- Caesar Cipher: substitusi dengan pergeseran huruf
+- Vigenere Cipher: substitusi polyalphabetic dengan keyword
+- Affine Cipher: fungsi affine E(x) = (ax + b) mod 26
+- Hill Cipher: perkalian matriks modulo 26
+- Playfair Cipher: cipher digraph dengan matriks 5x5
+- Visualisasi proses perhitungan langkah demi langkah
+- Mode gelap dan terang
+- Riwayat operasi selama session
+- Desain responsif (desktop, tablet, mobile)
 
-## 🛠️ Tech Stack
 
-| Layer | Teknologi |
-|-------|-----------|
-| Backend | Python 3.10+, Flask 3.0 |
-| Frontend | HTML5, CSS3, JavaScript ES6 |
-| Template | Jinja2 |
-| UI Framework | Bootstrap 5.3, Bootstrap Icons |
-| Font | Inter, JetBrains Mono (Google Fonts) |
+## Tech Stack
 
-## 📸 Screenshot
+| Layer     | Teknologi                                |
+| --------- | ---------------------------------------- |
+| Backend   | Python 3.12, Flask 3.1                   |
+| Frontend  | HTML5, CSS3, JavaScript ES6              |
+| Template  | Jinja2                                   |
+| UI        | Bootstrap 5.3, Bootstrap Icons           |
+| Font      | DM Sans, Playfair Display, IBM Plex Mono |
+| Testing   | pytest                                   |
 
-> *Screenshot aplikasi akan ditambahkan setelah deployment.*
 
-## 🚀 Cara Instalasi
+## Instalasi
 
-### Prasyarat
-- Python 3.10 atau lebih baru
-- pip (Python package manager)
-
-### Langkah Instalasi
+Prasyarat: Python 3.10 atau lebih baru.
 
 ```bash
-# 1. Clone repository
+# clone repository
 git clone https://github.com/username/kriptografi-klasik.git
 cd kriptografi-klasik
 
-# 2. Buat virtual environment
+# buat virtual environment
 python -m venv venv
 
-# 3. Aktifkan virtual environment
+# aktifkan virtual environment
 # Windows:
 venv\Scripts\activate
 # macOS/Linux:
 source venv/bin/activate
 
-# 4. Install dependencies
+# install dependencies
 pip install -r requirements.txt
 
-# 5. Jalankan aplikasi
+# jalankan aplikasi
 python run.py
 ```
 
-Aplikasi akan berjalan di `http://localhost:5000`
+Aplikasi berjalan di `http://localhost:5000`.
 
-## 📁 Struktur Folder
+
+## Struktur Folder
 
 ```
 kriptografi-klasik/
 ├── app/
-│   ├── __init__.py              # Flask app factory
-│   ├── routes.py                # Route handlers
-│   ├── crypto/                  # Crypto engine modules
+│   ├── __init__.py          # app factory
+│   ├── routes.py            # route handlers
+│   ├── crypto/              # modul algoritma
 │   │   ├── __init__.py
+│   │   ├── utils.py
 │   │   ├── caesar.py
 │   │   ├── vigenere.py
 │   │   ├── affine.py
 │   │   ├── hill.py
-│   │   ├── playfair.py
-│   │   └── utils.py
-│   ├── templates/               # Jinja2 templates
+│   │   └── playfair.py
+│   ├── templates/           # halaman HTML
 │   │   ├── base.html
 │   │   ├── index.html
 │   │   ├── caesar.html
@@ -91,62 +84,49 @@ kriptografi-klasik/
 │   │   ├── playfair.html
 │   │   ├── history.html
 │   │   └── partials/
-│   │       ├── navbar.html
-│   │       ├── result_card.html
-│   │       ├── step_viewer.html
-│   │       └── error_alert.html
 │   └── static/
 │       ├── css/style.css
 │       └── js/main.js
-├── tests/                       # Unit tests
+├── tests/
 │   ├── test_caesar.py
 │   ├── test_vigenere.py
 │   ├── test_affine.py
 │   ├── test_hill.py
 │   └── test_playfair.py
-├── run.py                       # Entry point
+├── run.py
 ├── requirements.txt
-├── README.md
 └── .gitignore
 ```
 
-## 📖 Contoh Penggunaan
 
-### Caesar Cipher
-- **Input:** HELLO, Shift: 3
-- **Enkripsi:** KHOOR
-- **Dekripsi:** HELLO
+## Contoh Penggunaan
 
-### Vigenère Cipher
-- **Input:** ATTACKATDAWN, Keyword: LEMON
-- **Enkripsi:** LXFOPVEFRNHR
+Caesar Cipher
+- Input: HELLO, Shift: 3
+- Output: KHOOR
 
-### Affine Cipher
-- **Input:** AFFINECIPHER, a=5, b=8
-- **Enkripsi:** IHHWVCSWFRCP
+Vigenere Cipher
+- Input: ATTACKATDAWN, Keyword: LEMON
+- Output: LXFOPVEFRNHR
 
-## 🧪 Menjalankan Tests
+Affine Cipher
+- Input: AFFINECIPHER, a=5, b=8
+- Output: IHHWVCSWFRCP
+
+
+## Testing
 
 ```bash
-# Jalankan semua test
+# semua test
 python -m pytest tests/ -v
 
-# Jalankan test spesifik
+# test spesifik
 python -m pytest tests/test_caesar.py -v
 ```
 
-## 🔗 Link
+Total: 46 test case, mencakup enkripsi, dekripsi, roundtrip, dan validasi input.
 
-- **Demo Live:** *Coming soon*
-- **Video Demo:** *Coming soon*
-- **Repository:** *Coming soon*
 
-## 👤 Author
+## Lisensi
 
-Tugas Kuliah Kriptografi — 2026
-
----
-
-<p align="center">
-Built with ❤️ using Flask & Bootstrap 5
-</p>
+Proyek ini dibuat untuk keperluan tugas kuliah.

@@ -1,7 +1,4 @@
-/**
- * Kriptografi Klasik — Main JavaScript
- * Theme toggle, clipboard with feedback, button microinteractions
- */
+/* Kriptografi Klasik - Main JavaScript */
 
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
@@ -9,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initButtonEffects();
 });
 
-/* ========== Theme Toggle ========== */
+/* Theme Toggle */
 function initTheme() {
     const toggle = document.getElementById('themeToggle');
     const icon = document.getElementById('themeIcon');
@@ -39,7 +36,7 @@ function updateThemeIcon(icon, theme) {
     icon.className = theme === 'dark' ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
 }
 
-/* ========== Clipboard ========== */
+/* Clipboard */
 function copyToClipboard(elementId) {
     const el = document.getElementById(elementId);
     if (!el) return;
@@ -80,7 +77,7 @@ function showCopyFeedback(btn) {
     }, 1500);
 }
 
-/* ========== Toast ========== */
+/* Toast */
 function showToast(message, type = 'success') {
     // Remove existing toasts
     document.querySelectorAll('.app-toast-wrapper').forEach(t => t.remove());
@@ -136,7 +133,7 @@ function showToast(message, type = 'success') {
     }, 2200);
 }
 
-/* ========== Button Microinteractions ========== */
+/* Button Microinteractions */
 function initButtonEffects() {
     // Add ripple effect to all glow-btn
     document.querySelectorAll('.glow-btn').forEach(btn => {
@@ -179,7 +176,7 @@ function initButtonEffects() {
     }
 }
 
-/* ========== Scroll Animations ========== */
+/* Scroll Animations */
 function initAnimations() {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {

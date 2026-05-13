@@ -1,9 +1,6 @@
-/* ===================================================
-   Kriptografi Klasik — Custom Styles
-   Tema: Soft Gold · Elegant · Professional
-   =================================================== */
+/* Kriptografi Klasik - Custom Styles */
 
-/* ---------- CSS Custom Properties ---------- */
+/*  */
 :root,
 [data-bs-theme="light"] {
     --bg-primary: #faf8f4;
@@ -51,7 +48,7 @@
     --danger-color: #d4625a;
 }
 
-/* ---------- Base ---------- */
+/*  */
 body {
     font-family: 'DM Sans', 'Segoe UI', sans-serif;
     background-color: var(--bg-primary);
@@ -71,7 +68,7 @@ h1, h2, h3, h4, h5, h6,
     font-family: 'IBM Plex Mono', 'Consolas', monospace;
 }
 
-/* ---------- Glass Components ---------- */
+/*  */
 .glass-card {
     background: var(--bg-glass);
     backdrop-filter: blur(14px);
@@ -123,7 +120,7 @@ h1, h2, h3, h4, h5, h6,
     border-radius: 12px;
 }
 
-/* ---------- Navbar ---------- */
+/*  */
 .brand-icon {
     display: inline-flex;
     align-items: center;
@@ -181,7 +178,7 @@ h1, h2, h3, h4, h5, h6,
     color: var(--accent-primary);
 }
 
-/* ---------- Hero Section ---------- */
+/*  */
 .hero-section {
     padding: 3.5rem 0 2rem;
     position: relative;
@@ -252,7 +249,7 @@ h1, h2, h3, h4, h5, h6,
     transform: rotate(0deg) scale(1.03);
 }
 
-/* ---------- Gold Divider ---------- */
+/*  */
 .gold-divider {
     height: 3px;
     width: 60px;
@@ -267,7 +264,7 @@ h1, h2, h3, h4, h5, h6,
     margin-right: auto;
 }
 
-/* ---------- Cipher Cards ---------- */
+/*  */
 .cipher-card {
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
@@ -307,7 +304,7 @@ h1, h2, h3, h4, h5, h6,
     display: inline-block;
 }
 
-/* ---------- Feature Items ---------- */
+/*  */
 .feature-item {
     padding: 1.5rem 1rem;
 }
@@ -317,7 +314,7 @@ h1, h2, h3, h4, h5, h6,
     color: var(--accent-primary);
 }
 
-/* ---------- About & Guide Sections ---------- */
+/*  */
 .section-label {
     font-family: 'DM Sans', sans-serif;
     font-size: 0.7rem;
@@ -342,7 +339,7 @@ h1, h2, h3, h4, h5, h6,
     font-family: 'IBM Plex Mono', monospace;
 }
 
-/* ---------- Cipher Page Header ---------- */
+/*  */
 .cipher-page-header {
     padding-top: 0.5rem;
 }
@@ -351,7 +348,7 @@ h1, h2, h3, h4, h5, h6,
     border-left: 3px solid var(--accent-primary);
 }
 
-/* ---------- Mode Toggle ---------- */
+/*  */
 .mode-toggle .btn-outline-primary {
     border-radius: 10px;
     font-weight: 600;
@@ -374,7 +371,7 @@ h1, h2, h3, h4, h5, h6,
     box-shadow: 0 4px 14px rgba(184, 148, 46, 0.3);
 }
 
-/* ---------- Form Controls ---------- */
+/*  */
 .form-control,
 .form-select {
     border-radius: 10px;
@@ -399,7 +396,7 @@ h1, h2, h3, h4, h5, h6,
     font-size: 0.78rem;
 }
 
-/* ---------- Buttons ---------- */
+/*  */
 .glow-btn {
     background: var(--accent-gradient);
     border: none;
@@ -500,7 +497,7 @@ h1, h2, h3, h4, h5, h6,
     color: var(--success-color);
 }
 
-/* ---------- Result Card ---------- */
+/*  */
 .result-card {
     border-left: 3px solid var(--success-color);
 }
@@ -536,7 +533,7 @@ h1, h2, h3, h4, h5, h6,
     font-size: 0.78rem;
 }
 
-/* ---------- Step Viewer ---------- */
+/*  */
 .step-viewer {
     border-left: 3px solid var(--accent-primary);
 }
@@ -589,7 +586,7 @@ h1, h2, h3, h4, h5, h6,
     overflow: hidden;
 }
 
-/* ---------- Matrix Display ---------- */
+/*  */
 .matrix-table {
     border-collapse: separate;
     border-spacing: 4px;
@@ -655,7 +652,7 @@ h1, h2, h3, h4, h5, h6,
     border-radius: 8px !important;
 }
 
-/* ---------- Playfair Table ---------- */
+/*  */
 .playfair-table {
     border-collapse: separate;
     border-spacing: 4px;
@@ -681,7 +678,7 @@ h1, h2, h3, h4, h5, h6,
     transform: scale(1.07);
 }
 
-/* ---------- Key Stream ---------- */
+/*  */
 .ks-char {
     display: inline-block;
     width: 28px;
@@ -710,7 +707,7 @@ h1, h2, h3, h4, h5, h6,
     color: var(--success-color);
 }
 
-/* ---------- History Table ---------- */
+/*  */
 .history-table {
     font-size: 0.88rem;
 }
@@ -731,7 +728,7 @@ h1, h2, h3, h4, h5, h6,
     vertical-align: middle;
 }
 
-/* ---------- Footer ---------- */
+/*  */
 .footer-section {
     background: var(--bg-secondary);
     border-top: 1px solid var(--border-color);
@@ -765,7 +762,7 @@ h1, h2, h3, h4, h5, h6,
     margin: 1.25rem 0;
 }
 
-/* ---------- Animations ---------- */
+/*  */
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -782,13 +779,13 @@ h1, h2, h3, h4, h5, h6,
     opacity: 0;
 }
 
-/* ---------- Alert ---------- */
+/*  */
 .alert-sm {
     font-size: 0.84rem;
     border-radius: 10px;
 }
 
-/* ---------- Breadcrumb ---------- */
+/*  */
 .breadcrumb-item a {
     color: var(--accent-primary);
     text-decoration: none;
@@ -798,12 +795,12 @@ h1, h2, h3, h4, h5, h6,
     text-decoration: underline;
 }
 
-/* ---------- Code ---------- */
+/*  */
 code {
     color: var(--accent-primary);
 }
 
-/* ---------- Scrollbar ---------- */
+/*  */
 ::-webkit-scrollbar {
     width: 7px;
 }
@@ -821,18 +818,18 @@ code {
     background: var(--text-secondary);
 }
 
-/* ---------- Success/Info badge overrides ---------- */
+/*  */
 .bg-success-subtle { background-color: rgba(90, 138, 60, 0.12) !important; }
 .text-success { color: var(--success-color) !important; }
 .bg-primary-subtle { background-color: var(--result-bg) !important; }
 .text-primary { color: var(--accent-primary) !important; }
 
-/* ---------- Toast override ---------- */
+/*  */
 .toast.text-bg-success {
     background-color: var(--success-color) !important;
 }
 
-/* ---------- Responsive ---------- */
+/*  */
 @media (max-width: 768px) {
     .hero-title {
         font-size: 2.2rem;

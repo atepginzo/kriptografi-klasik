@@ -197,7 +197,7 @@
             {% for cipher in ciphers %}
             <div class="col-md-6 col-lg-4">
                 <a href="{{ url_for('main.' + cipher.slug) }}" class="text-decoration-none">
-                    <div class="cipher-card glass-card h-100 p-4 fade-in" style="animation-delay: {{ loop.index * 0.1 }}s">
+                    <div class="cipher-card glass-card h-100 p-4 fade-in">
                         <div class="cipher-icon-box mb-3">
                             <i class="bi {{ cipher.icon }}"></i>
                         </div>

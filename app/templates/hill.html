@@ -109,26 +109,24 @@
 {% endblock %}
 
 {% block scripts %}
+<div id="matrixData" class="d-none"
+     data-matrix="{% if form_data and form_data.get('matrix') %}{{ form_data.get('matrix') | tojson }}{% else %}[]{% endif %}">
+</div>
 <script>
-    // Matrix grid state from form_data
-    {% if form_data and form_data.get('matrix') %}
-    const formMatrix = {{ form_data.get('matrix') | tojson }};
-    {% else %}
-    const formMatrix = [];
-    {% endif %}
+    var formMatrix = JSON.parse(document.getElementById('matrixData').dataset.matrix || '[]');
 
     function updateMatrixGrid() {
-        const size = parseInt(document.getElementById('matrixSize').value);
-        const grid = document.getElementById('matrixGrid');
+        var size = parseInt(document.getElementById('matrixSize').value);
+        var grid = document.getElementById('matrixGrid');
         grid.innerHTML = '';
-        grid.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+        grid.style.gridTemplateColumns = 'repeat(' + size + ', 1fr)';
 
-        for (let i = 0; i < size; i++) {
-            for (let j = 0; j < size; j++) {
-                const val = (formMatrix[i] && formMatrix[i][j] !== undefined) ? formMatrix[i][j] : '';
-                const input = document.createElement('input');
+        for (var i = 0; i < size; i++) {
+            for (var j = 0; j < size; j++) {
+                var val = (formMatrix[i] && formMatrix[i][j] !== undefined) ? formMatrix[i][j] : '';
+                var input = document.createElement('input');
                 input.type = 'number';
-                input.name = `matrix_${i}_${j}`;
+                input.name = 'matrix_' + i + '_' + j;
                 input.className = 'form-control form-control-sm font-mono text-center matrix-input';
                 input.placeholder = '0';
                 input.value = val;

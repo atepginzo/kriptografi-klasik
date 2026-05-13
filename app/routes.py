@@ -1,7 +1,5 @@
 """
-Flask Routes untuk Aplikasi Kriptografi Klasik.
-Semua route handler didefinisikan di sini.
-Logic cipher didelegasikan ke modul crypto/.
+Route handlers untuk aplikasi kriptografi klasik.
 """
 from datetime import datetime
 from flask import Blueprint, render_template, request, session, redirect, url_for, jsonify
